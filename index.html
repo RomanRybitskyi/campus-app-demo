@@ -113,8 +113,10 @@ h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
 .pass-badge{width:64px;height:64px;border-radius:50%; background:var(--doc-badge); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.7rem; flex:none;}
 .pass-grid{display:flex; gap:16px; margin-top:16px; position:relative;}
 .pass-fields{flex:1; display:flex; flex-direction:column; gap:12px;}
-.pass-fields .f-label{font-size:.98rem; font-weight:400; opacity:.78; margin-bottom:2px;}
-.pass-fields .f-value{font-weight:700; font-size:1.02rem; line-height:1.25;}
+.pass-fields .f-label{font-size:.98rem; font-weight:700; margin-bottom:2px;}
+.pass-fields .f-value{font-weight:400; font-size:1.02rem; line-height:1.25;}
+.pass-grain{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.45; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
 .pass-photo{width:108px; height:140px; border-radius:14px; background:var(--doc-photo); flex:none; overflow:hidden;}
 .pass-photo img{width:100%; height:100%; object-fit:cover; display:block;}
 .pass-divider{height:1px; background:currentColor; opacity:.25; margin:18px 0 12px; position:relative;}
@@ -243,6 +245,7 @@ h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
       <div class="page-title">Документи</div>
       <div class="pass-card">
         <div class="pass-watermark"></div>
+        <div class="pass-grain"></div>
         <div class="pass-top">
           <div class="pass-title">Перепустка в гуртожиток</div>
           <div class="pass-badge">8</div>
