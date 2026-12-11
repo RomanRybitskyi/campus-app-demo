@@ -4,12 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кампус Політехніки</title>
+<meta name="description" content="Мобільна копія університетського застосунку: головна, документи, розклад, сервіси, профіль.">
+<meta name="theme-color" content="#09a8e9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Кампус">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{ padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+*{-webkit-tap-highlight-color:transparent;}
 html,body{height:100%; margin:0;}
 img{max-width:100%;}
 [hidden]{display:none!important;}
 body{background:#eef1f1;}
+@media (prefers-color-scheme: dark){ body{background:#0d1420;} }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,11 +152,11 @@ body{background:var(--bg)}
 /* ---------- Tab bar ---------- */
 .tabbar{
   position:fixed; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom,0px));
-  width:min(92%,420px); background:var(--surface); border-radius:28px;
-  display:flex; justify-content:space-around; align-items:center; padding:8px 4px;
+  width:min(97%,440px); background:var(--surface); border-radius:28px;
+  display:flex; justify-content:space-between; align-items:center; padding:8px 6px;
   box-shadow:0 10px 30px rgba(10,20,50,.18); z-index:10;
 }
-.tab{display:flex; flex-direction:column; align-items:center; gap:3px; border:none; background:none; color:var(--faint); font-family:inherit; font-size:.68rem; font-weight:600; padding:9px 16px; border-radius:999px; cursor:pointer;}
+.tab{display:flex; flex-direction:column; align-items:center; gap:3px; border:none; background:none; color:var(--faint); font-family:inherit; font-size:.64rem; font-weight:600; padding:8px 7px; border-radius:999px; cursor:pointer; white-space:nowrap; flex:1 1 0; min-width:0;}
 .tab svg{width:22px;height:22px;}
 .tab.active{color:var(--accent); background:var(--nav-pill); font-weight:700;}
 
