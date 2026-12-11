@@ -133,15 +133,15 @@ body{background:var(--bg)}
 
 /* ---------- Profile ---------- */
 .profile-card{background:var(--surface); border-radius:22px; padding:28px 20px 20px; text-align:center; box-shadow:0 6px 16px rgba(20,35,70,.06); margin-bottom:18px;}
-.avatar{width:92px; height:92px; border-radius:50%; background:var(--line); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.6rem; margin:0 auto 16px;}
-.profile-card .name{font-weight:700; font-size:1.3rem; color:var(--accent);}
-.profile-card .mail{color:var(--muted); font-size:.92rem; margin-top:4px;}
+.avatar{width:92px; height:92px; border-radius:50%; background:var(--line); color:var(--service-label); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.6rem; margin:0 auto 16px;}
+.profile-card .name{font-weight:700; font-size:1.3rem; color:var(--service-label);}
+.profile-card .mail{color:var(--heading-teal); font-size:.92rem; margin-top:4px;}
 .stat-row{display:flex; margin-top:20px; padding-top:18px; border-top:1px solid var(--line);}
 .stat-row div{flex:1;}
 .stat-row .k{font-size:.72rem; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; margin-bottom:6px;}
 .stat-row .v{font-weight:700;}
 .list-group{background:var(--surface); border-radius:18px; overflow:hidden; box-shadow:0 6px 16px rgba(20,35,70,.06);}
-.list-row{display:flex; align-items:center; gap:12px; padding:16px 18px; width:100%; border:none; background:none; font-family:inherit; color:var(--ink); cursor:pointer; border-bottom:1px solid var(--line); text-align:left;}
+.list-row{display:flex; align-items:center; gap:12px; padding:16px 18px; width:100%; border:none; background:none; font-family:inherit; color:var(--heading-teal); cursor:pointer; border-bottom:1px solid var(--line); text-align:left;}
 .list-row:last-child{border-bottom:none;}
 .list-row svg{width:20px;height:20px; color:var(--ink); flex:none;}
 .list-row .lbl{flex:1; font-weight:500;}
@@ -391,7 +391,7 @@ body{background:var(--bg)}
       </div>
       <div class="list-group">
         <button class="list-row" data-toast="Відкриється канал підтримки в Discord">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 17.5a8.38 8.38 0 0 1-3.6-.8L4 18l1.4-3.8A8.5 8.5 0 1 1 12 17.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.5a8.38 8.38 0 0 1-3.6-.8L4 18l1.4-3.8A8.5 8.5 0 1 1 12 17.5Z"/><path d="M9.6 9.2a2.4 2.4 0 0 1 4.6.9c0 1.6-2.2 1.6-2.2 3.1"/><path d="M12 15.6h.01"/></svg>
           <span class="lbl">Підтримка в Діскорд</span>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
         </button>
