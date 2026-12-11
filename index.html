@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кампус Політехніки</title>
+<meta name="description" content="Мобільна копія університетського застосунку: головна, документи, розклад, сервіси, профіль.">
+<meta name="theme-color" content="#2f6fe8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Кампус">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{ padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+*{-webkit-tap-highlight-color:transparent;}
+html,body{height:100%; margin:0;}
+img{max-width:100%;}
+[hidden]{display:none!important;}
+body{background:#e9f1fb;}
+@media (prefers-color-scheme: dark){ body{background:#0d1420;} }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout concept: single mobile app shell; five full-height views swapped by a floating bottom tab bar, each view keeping the source app's own header style */
+:root{
+  --bg:#e9f1fb; --surface:#ffffff; --ink:#131d35; --muted:#6c7890; --faint:#9aa6ba;
+  --accent:#2f6fe8; --accent-soft:#e3edfd; --line:#e4ebf5;
+  --doc-bg:#e7ecd2; --doc-ink:#38461f; --doc-ribbon:#5c6e2d; --doc-photo:#cfd6b8;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1420; --surface:#17202f; --ink:#eef2fb; --muted:#93a0ba; --faint:#5e6b85;
+    --accent:#6a9bf7; --accent-soft:#1e2c47; --line:#263252;
+    --doc-bg:#2a3022; --doc-ink:#d8e2bd; --doc-ribbon:#3c4a23; --doc-photo:#3a4030;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1420; --surface:#17202f; --ink:#eef2fb; --muted:#93a0ba; --faint:#5e6b85;
+  --accent:#6a9bf7; --accent-soft:#1e2c47; --line:#263252;
+  --doc-bg:#2a3022; --doc-ink:#d8e2bd; --doc-ribbon:#3c4a23; --doc-photo:#3a4030;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg)}
+.app{
+  max-width:460px; margin:0 auto; min-height:100%;
+  background:var(--bg); color:var(--ink);
+  font-family:"Inter",system-ui,sans-serif;
+  display:flex; flex-direction:column;
+  position:relative;
+}
+h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
+.views{flex:1; padding:18px 18px calc(110px + env(safe-area-inset-bottom,0px));}
+.view[hidden]{display:none!important}
+
+/* ---------- Home ---------- */
+.home-title{font-family:"Manrope"; font-weight:800; font-size:1.55rem; line-height:1.25; color:var(--ink); text-wrap:balance; margin:4px 0 22px;}
+.section-row{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px;}
+.section-row h2{font-size:1.5rem; font-weight:800; margin:0;}
+.link-more{color:var(--accent); font-weight:600; font-size:.95rem; background:none; border:none; display:inline-flex; align-items:center; gap:2px; cursor:pointer; font-family:inherit; padding:4px 0;}
+.carousel{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 2px 4px; margin:0 -2px; -webkit-overflow-scrolling:touch;}
+.carousel::-webkit-scrollbar{display:none}
+.card{flex:0 0 78%; scroll-snap-align:start; background:var(--surface); border-radius:20px; overflow:hidden; box-shadow:0 8px 22px rgba(20,35,70,.08); display:flex; flex-direction:column; min-width:0;}
+.card .media{aspect-ratio:16/10; background:var(--accent-soft); overflow:hidden;}
+.card .media img{width:100%; height:100%; object-fit:cover; display:block;}
+.card .meta{padding:16px 16px 6px; font-size:.72rem; letter-spacing:.06em; color:var(--muted); font-weight:600; text-transform:uppercase;}
+.card .headline{padding:4px 16px 18px; font-weight:700; font-size:1.05rem; line-height:1.3; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
+.card .ev-body{padding:16px; font-weight:700; font-size:1.02rem; line-height:1.3; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
+.dots{display:flex; justify-content:center; gap:7px; margin:12px 0 30px;}
+.dots span{width:7px;height:7px;border-radius:50%; background:var(--faint); opacity:.5; transition:background .2s,opacity .2s;}
+.dots span.on{background:var(--accent); opacity:1;}
+
+/* ---------- Shared simple header ---------- */
+.page-title{font-family:"Manrope"; font-weight:800; font-size:1.7rem; margin:4px 0 20px;}
+.page-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;}
+.icon-btn{border:none; background:none; color:var(--accent); padding:6px; cursor:pointer; display:flex;}
+.icon-btn svg{width:22px;height:22px;}
+
+/* ---------- Schedule ---------- */
+.month-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+.month-row .month{font-weight:600; color:var(--ink);}
+.segmented{display:flex; background:var(--line); border-radius:999px; padding:3px; gap:2px;}
+.segmented button{border:none; background:none; font:inherit; font-weight:700; font-size:.85rem; color:var(--muted); padding:7px 14px; border-radius:999px; cursor:pointer; font-family:inherit;}
+.segmented button.on{background:var(--surface); color:var(--accent); box-shadow:0 2px 6px rgba(20,35,70,.1);}
+.week-row{display:flex; justify-content:space-between; margin-bottom:28px;}
+.day-col{display:flex; flex-direction:column; align-items:center; gap:10px; background:none; border:none; font-family:inherit; cursor:pointer; padding:4px;}
+.day-col .dow{font-size:.78rem; color:var(--muted); font-weight:600;}
+.day-col .num{width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--ink);}
+.day-col.sel .num{background:var(--accent); color:#fff;}
+.empty-state{display:flex; flex-direction:column; align-items:center; text-align:center; padding:28px 12px 10px;}
+.empty-state svg{width:200px; height:200px; margin-bottom:18px;}
+.empty-state h3{font-family:"Manrope"; font-weight:800; font-size:1.3rem; margin:0 0 8px;}
+.empty-state p{color:var(--muted); margin:0; font-size:.95rem;}
+
+/* ---------- Documents ---------- */
+.pass-card{position:relative; overflow:hidden; border-radius:24px; background:var(--doc-bg); color:var(--doc-ink); padding:22px 20px 0;}
+.pass-watermark{position:absolute; inset:0; opacity:.16; pointer-events:none;
+  background-image:repeating-linear-gradient(-28deg, transparent 0 46px, currentColor 46px 47px, transparent 47px 150px);
+  mix-blend-mode:multiply;}
+.pass-top{display:flex; justify-content:space-between; gap:12px; position:relative;}
+.pass-title{font-family:"Manrope"; font-weight:800; font-size:1.35rem; line-height:1.22; max-width:62%;}
+.pass-badge{width:46px;height:46px;border-radius:50%;border:2px solid var(--doc-ink); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.2rem; flex:none;}
+.pass-grid{display:flex; gap:16px; margin-top:16px; position:relative;}
+.pass-fields{flex:1; display:flex; flex-direction:column; gap:12px;}
+.pass-fields .f-label{font-size:.78rem; opacity:.75; margin-bottom:2px;}
+.pass-fields .f-value{font-weight:700; line-height:1.25;}
+.pass-photo{width:108px; height:140px; border-radius:14px; background:var(--doc-photo); flex:none; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+.pass-photo svg{width:62%; height:62%; color:var(--doc-ink); opacity:.55;}
+.pass-divider{height:1px; background:currentColor; opacity:.25; margin:18px 0 12px; position:relative;}
+.pass-org{font-weight:700; font-size:.92rem; padding-bottom:16px; position:relative;}
+.pass-ribbon{background:var(--doc-ribbon); color:#f3f6e6; overflow:hidden; white-space:nowrap; margin:0 -20px;}
+.pass-ribbon .track{display:inline-block; padding:9px 0; font-weight:700; font-size:.78rem; letter-spacing:.03em; animation:marquee 14s linear infinite;}
+@keyframes marquee{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+.pass-name{font-family:"Manrope"; font-weight:800; font-size:1.55rem; line-height:1.28; padding:20px 0 24px;}
+.pass-disclaimer{margin-top:14px; font-size:.8rem; color:var(--muted); text-align:center;}
+
+/* ---------- Services ---------- */
+.service-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.service-card{background:var(--surface); border-radius:20px; padding:20px 18px; display:flex; flex-direction:column; gap:28px; min-height:148px; box-shadow:0 6px 16px rgba(20,35,70,.06); cursor:pointer; border:none; text-align:left; font-family:inherit; color:inherit;}
+.service-card svg{width:38px; height:38px;}
+.service-card span{font-weight:700; font-size:1.02rem; line-height:1.25; color:var(--accent);}
+
+/* ---------- Profile ---------- */
+.profile-card{background:var(--surface); border-radius:22px; padding:28px 20px 20px; text-align:center; box-shadow:0 6px 16px rgba(20,35,70,.06); margin-bottom:18px;}
+.avatar{width:92px; height:92px; border-radius:50%; background:var(--line); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:"Manrope"; font-weight:800; font-size:1.6rem; margin:0 auto 16px;}
+.profile-card .name{font-weight:700; font-size:1.3rem; color:var(--accent);}
+.profile-card .mail{color:var(--muted); font-size:.92rem; margin-top:4px;}
+.stat-row{display:flex; margin-top:20px; padding-top:18px; border-top:1px solid var(--line);}
+.stat-row div{flex:1;}
+.stat-row .k{font-size:.72rem; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; margin-bottom:6px;}
+.stat-row .v{font-weight:700;}
+.list-group{background:var(--surface); border-radius:18px; overflow:hidden; box-shadow:0 6px 16px rgba(20,35,70,.06);}
+.list-row{display:flex; align-items:center; gap:12px; padding:16px 18px; width:100%; border:none; background:none; font-family:inherit; color:var(--ink); cursor:pointer; border-bottom:1px solid var(--line); text-align:left;}
+.list-row:last-child{border-bottom:none;}
+.list-row svg{width:20px;height:20px; color:var(--ink); flex:none;}
+.list-row .lbl{flex:1; font-weight:500;}
+.list-row .val{color:var(--muted); font-size:.92rem;}
+.list-row .chev{width:16px;height:16px; color:var(--faint);}
+.version{text-align:center; color:var(--faint); font-size:.85rem; margin-top:16px;}
+
+/* ---------- Tab bar ---------- */
+.tabbar{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  width:min(92%,420px); background:var(--surface); border-radius:28px;
+  display:flex; justify-content:space-around; align-items:center; padding:8px 4px;
+  box-shadow:0 10px 30px rgba(10,20,50,.18); z-index:10;
+}
+.tab{display:flex; flex-direction:column; align-items:center; gap:3px; border:none; background:none; color:var(--faint); font-family:inherit; font-size:.68rem; font-weight:600; padding:6px 8px; border-radius:16px; cursor:pointer;}
+.tab svg{width:22px;height:22px;}
+.tab.active{color:var(--accent);}
+.tab.active .ic{background:var(--accent-soft); border-radius:12px; padding:4px 14px;}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%) translateY(12px); background:var(--ink); color:var(--bg); padding:10px 18px; border-radius:999px; font-size:.86rem; font-weight:600; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:20; max-width:86%; text-align:center;}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+@media (prefers-reduced-motion:reduce){ .pass-ribbon .track{animation:none} }
+</style>
+
+</head>
+<body>
+<div class="app">
+  <main class="views">
+
+    <!-- HOME -->
+    <section id="view-home" class="view">
+      <div class="home-title">Національний університет «Львівська політехніка»</div>
+
+      <div class="section-row">
+        <h2>Найближчі події</h2>
+        <button class="link-more" data-toast="Повний список подій відкриється тут">Всі події ›</button>
+      </div>
+      <div class="carousel" id="ev-carousel">
+        <div class="card">
+          <div class="media"><img src="assets/event1.jpg" alt="Афіша конференції «Академічна спільнота в націєтворчих процесах»" loading="lazy"></div>
+          <div class="ev-body">Академічна спільнота і творення української нації: міжнародний науковий діалог у Львівській політехніці</div>
+        </div>
+        <div class="card">
+          <div class="media"><img src="assets/event2.jpg" alt="Афіша події «Ментальне здоров'я студентів»" loading="lazy"></div>
+          <div class="ev-body">«Ментальне здоров'я студентів: говорити, розуміти, підтримувати» — 14 грудня, 10:00, ауд. 101 ІПМТ</div>
+        </div>
+        <div class="card">
+          <div class="media"><img src="assets/event3.jpg" alt="Афіша заходу EGAL-I" loading="lazy"></div>
+          <div class="ev-body">Запрошуємо долучитися до заходу з налагодження партнерства між бізнесом та академічною спільнотою (EGAL-I)</div>
+        </div>
+        <div class="card">
+          <div class="media"><img src="assets/event4.jpg" alt="Афіша події «Японія очима студентів»" loading="lazy"></div>
+          <div class="ev-body">«Японія очима студентів»: відкрита зустріч з учасниками стажування — 4 грудня, 11:00, LLS</div>
+        </div>
+        <div class="card">
+          <div class="media"><img src="assets/event5.jpg" alt="Афіша Career Talks" loading="lazy"></div>
+          <div class="ev-body">Career Talks: «Від навичок до кар'єри» — 7 грудня 2026, 15:00–17:00</div>
+        </div>
+      </div>
+      <div class="dots" id="ev-dots"></div>
+
+      <div class="section-row">
+        <h2>Новини</h2>
+        <button class="link-more" data-toast="Повна стрічка новин відкриється тут">Всі новини ›</button>
+      </div>
+      <div class="carousel" id="news-carousel">
+        <div class="card">
+          <div class="media"><img src="assets/news1.jpg" alt="Зустріч представників Львівської політехніки та Інсбруцького університету" loading="lazy"></div>
+          <div class="meta">11 груд. 2026, 11:40 — Ігор Голод, Центр комунікацій Львівської політехніки</div>
+          <div class="headline">Львівська політехніка та Інсбруцький університет окреслили перспективи співпраці</div>
+        </div>
+        <div class="card">
+          <div class="media"><img src="assets/news2.jpg" alt="Студенти кафедри НПЕ з роботом на змаганнях ВЕС2026" loading="lazy"></div>
+          <div class="meta">11 груд. 2026, 11:30 — Кафедра напівпровідникової електроніки</div>
+          <div class="headline">Студенти кафедри НПЕ на інженерних змаганнях ВЕС2026</div>
+        </div>
+        <div class="card">
+          <div class="media"><img src="assets/news3.jpg" alt="Афіша презентації книги «Незламні»" loading="lazy"></div>
+          <div class="meta">11 груд. 2026, 11:03 — Науково-технічна бібліотека Львівської політехніки</div>
+          <div class="headline">«Незламні»: НТБ запрошує на презентацію книги про антирадянський спротив студентів</div>
+        </div>
+        <div class="card">
+          <div class="media"><img src="assets/news4.jpg" alt="Японсько-український форум ректорів" loading="lazy"></div>
+          <div class="meta">10 груд. 2026, 21:20 — Наталія Павлишин, Центр комунікацій Львівської політехніки</div>
+          <div class="headline">Проректор Микола Логойда представив Львівську політехніку на першому Японсько-українському форумі ректорів</div>
+        </div>
+        <div class="card">
+          <div class="media"><img src="assets/news5.jpg" alt="Зустріч з представниками Національної гвардії України" loading="lazy"></div>
+          <div class="meta">10 груд. 2026, 14:57 — Наталія Павлишин, Центр комунікацій Львівської політехніки</div>
+          <div class="headline">Львівська політехніка розвиватиме співпрацю з Національною гвардією України</div>
+        </div>
+      </div>
+      <div class="dots" id="news-dots"></div>
+    </section>
+
+    <!-- DOCUMENTS -->
+    <section id="view-documents" class="view" hidden>
+      <div class="page-title">Документи</div>
+      <div class="pass-card">
+        <div class="pass-watermark"></div>
+        <div class="pass-top">
+          <div class="pass-title">Перепустка в гуртожиток</div>
+          <div class="pass-badge">4</div>
+        </div>
+        <div class="pass-grid">
+          <div class="pass-fields">
+            <div>
+              <div class="f-label">Гуртожиток:</div>
+              <div class="f-value">4, вул. Студентська 15</div>
+            </div>
+            <div>
+              <div class="f-label">Кімната:</div>
+              <div class="f-value">204</div>
+            </div>
+            <div>
+              <div class="f-label">Дійсний до:</div>
+              <div class="f-value">31.08.2027</div>
+            </div>
+          </div>
+          <div class="pass-photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          </div>
+        </div>
+        <div class="pass-divider"></div>
+        <div class="pass-org">Національний університет «Львівська політехніка»</div>
+        <div class="pass-ribbon">
+          <div class="track">31.08.2027 • Перепустка дійсна до 31.08.2027 • 31.08.2027 • Перепустка дійсна до 31.08.2027 •&nbsp;</div>
+        </div>
+        <div class="pass-name">Марія<br>Петрівна<br>Бондар</div>
+      </div>
+      <div class="pass-disclaimer">Приклад перепустки з навчальними даними — не документ, що посвідчує особу.</div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="view-schedule" class="view" hidden>
+      <div class="page-head">
+        <div class="page-title" style="margin:0;">Розклад</div>
+        <div style="display:flex; gap:4px;">
+          <button class="icon-btn" data-toast="Пошук у розкладі"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+          <button class="icon-btn" data-toast="Фільтри розкладу"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M8 12h12M12 18h8"/><circle cx="6" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="10" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></button>
+        </div>
+      </div>
+      <div class="month-row">
+        <div class="month">Грудень 2026</div>
+        <div class="segmented" id="seg">
+          <button class="on" data-seg="d">Т</button>
+          <button data-seg="w">С</button>
+          <button data-seg="m">М</button>
+        </div>
+      </div>
+      <div class="week-row" id="week-row">
+        <!-- filled by JS -->
+      </div>
+      <div class="empty-state">
+        <svg viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="92" fill="var(--accent-soft)"/>
+          <rect x="56" y="58" width="88" height="86" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="56" y="58" width="88" height="22" rx="10" fill="var(--accent)"/>
+          <circle cx="78" cy="58" r="5" fill="var(--surface)"/>
+          <circle cx="122" cy="58" r="5" fill="var(--surface)"/>
+          <g fill="var(--line)">
+            <rect x="66" y="92" width="14" height="12" rx="3"/><rect x="86" y="92" width="14" height="12" rx="3"/><rect x="106" y="92" width="14" height="12" rx="3"/><rect x="126" y="92" width="10" height="12" rx="3"/>
+            <rect x="66" y="112" width="14" height="12" rx="3"/><rect x="106" y="112" width="14" height="12" rx="3"/><rect x="126" y="112" width="10" height="12" rx="3"/>
+          </g>
+          <rect x="86" y="112" width="14" height="12" rx="3" fill="var(--accent)"/>
+          <path d="M60 150c6-22 20-30 40-30s34 8 40 30" stroke="var(--line)" stroke-width="3" fill="none"/>
+        </svg>
+        <h3>Заняття відсутні</h3>
+        <p>У цей день занять не заплановано</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="view-services" class="view" hidden>
+      <div class="page-title">Сервіси</div>
+      <div class="service-grid">
+        <button class="service-card" data-toast="Поселення вступників відкриється тут">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g1)" stroke-width="1.6"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c6b0"/><stop offset="1" stop-color="#2f6fe8"/></linearGradient></defs><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><circle cx="12" cy="15" r="2"/></svg>
+          <span>Поселення вступників</span>
+        </button>
+        <button class="service-card" data-toast="Поселення студентів відкриється тут">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g2)" stroke-width="1.6"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c6b0"/><stop offset="1" stop-color="#2f6fe8"/></linearGradient></defs><path d="M13 3h6v18h-6"/><path d="M13 3 5 5v16l8 2"/><path d="M17 12h-3"/></svg>
+          <span>Поселення студентів</span>
+        </button>
+        <button class="service-card" data-toast="Сервіси колегії та профкому відкриються тут">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g3)" stroke-width="1.6"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c6b0"/><stop offset="1" stop-color="#2f6fe8"/></linearGradient></defs><circle cx="9" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M13 15c2.6.4 5 2.4 5 5"/></svg>
+          <span>Сервіси Колегії та профкому</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view" hidden>
+      <div class="page-title">Профіль</div>
+      <div class="profile-card">
+        <div class="avatar">ІП</div>
+        <div class="name">Ім'я Прізвище</div>
+        <div class="mail">ivan.prykhodko.kn101.26@lpnu.ua</div>
+        <div class="stat-row">
+          <div><div class="k">Інститут</div><div class="v">ІКТА</div></div>
+          <div><div class="k">Група</div><div class="v">КН-101</div></div>
+          <div><div class="k">Форма</div><div class="v">Денна</div></div>
+        </div>
+      </div>
+      <div class="list-group">
+        <button class="list-row" data-toast="Відкриється канал підтримки в Discord">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 17.5a8.38 8.38 0 0 1-3.6-.8L4 18l1.4-3.8A8.5 8.5 0 1 1 12 17.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-linecap="round"/></svg>
+          <span class="lbl">Підтримка в Діскорд</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <button class="list-row" data-toast="Доступна лише українська мова в цій демо-версії">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span class="lbl">Мова</span>
+          <span class="val">Українська</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+        <button class="list-row" data-toast="Демо-версія: вихід не підключено">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+          <span class="lbl">Вийти</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="version">1.4.0</div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-view="home">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
+      Головна
+    </button>
+    <button class="tab" data-view="documents">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+      Документи
+    </button>
+    <button class="tab" data-view="schedule">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>
+      Розклад
+    </button>
+    <button class="tab" data-view="services">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></svg></span>
+      Сервіси
+    </button>
+    <button class="tab" data-view="profile">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="8" r="3.4"/><path d="M4 20c0-3.6 2.7-6 6-6M16 13.5l1.2 1.2 2-2.2"/><circle cx="17" cy="17" r="4.2"/></svg></span>
+      Профіль
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- tab routing ----
+  var views = ["home","documents","schedule","services","profile"];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function show(name){
+    if (views.indexOf(name) === -1) name = "home";
+    views.forEach(function(v){
+      var sec = document.getElementById("view-"+v);
+      if (sec) sec.hidden = (v !== name);
+    });
+    tabs.forEach(function(t){ t.classList.toggle("active", t.dataset.view === name); });
+    try { history.replaceState(null, "", "#"+name); } catch(e){}
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ show(t.dataset.view); });
+  });
+  var initial = (location.hash || "").replace("#","");
+  show(views.indexOf(initial) !== -1 ? initial : "home");
+
+  // ---- toast ----
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1800);
+  }
+  document.querySelectorAll("[data-toast]").forEach(function(el){
+    el.addEventListener("click", function(){ toast(el.dataset.toast); });
+  });
+
+  // ---- carousel dots ----
+  function wireCarousel(carouselId, dotsId){
+    var car = document.getElementById(carouselId);
+    var dots = document.getElementById(dotsId);
+    if (!car || !dots) return;
+    var cards = Array.prototype.slice.call(car.children);
+    cards.forEach(function(_, i){
+      var d = document.createElement("span");
+      if (i === 0) d.className = "on";
+      dots.appendChild(d);
+    });
+    var dotEls = Array.prototype.slice.call(dots.children);
+    var ticking = false;
+    car.addEventListener("scroll", function(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var center = car.scrollLeft + car.clientWidth/2;
+        var idx = 0, best = Infinity;
+        cards.forEach(function(c,i){
+          var mid = c.offsetLeft + c.offsetWidth/2;
+          var d = Math.abs(mid-center);
+          if (d < best){ best = d; idx = i; }
+        });
+        dotEls.forEach(function(d,i){ d.classList.toggle("on", i===idx); });
+        ticking = false;
+      });
+    }, { passive:true });
+  }
+  wireCarousel("ev-carousel","ev-dots");
+  wireCarousel("news-carousel","news-dots");
+
+  // ---- schedule week row ----
+  var days = [
+    {dow:"Пн", num:7}, {dow:"Вт", num:8}, {dow:"Ср", num:9}, {dow:"Чт", num:10}, {dow:"Пт", num:11}
+  ];
+  var weekRow = document.getElementById("week-row");
+  var selected = 11;
+  function renderWeek(){
+    weekRow.innerHTML = "";
+    days.forEach(function(d){
+      var btn = document.createElement("button");
+      btn.className = "day-col" + (d.num === selected ? " sel" : "");
+      btn.innerHTML = '<span class="dow">'+d.dow+'</span><span class="num">'+d.num+'</span>';
+      btn.addEventListener("click", function(){ selected = d.num; renderWeek(); });
+      weekRow.appendChild(btn);
+    });
+  }
+  renderWeek();
+
+  // ---- segmented control ----
+  document.querySelectorAll("#seg button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#seg button").forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
