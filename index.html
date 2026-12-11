@@ -18,21 +18,21 @@ body{background:#eef1f1;}
 /* layout concept: single mobile app shell; five full-height views swapped by a floating bottom tab bar, each view keeping the source app's own header style */
 :root{
   --bg:#eef1f1; --bg-home:#e9f1fb; --surface:#ffffff; --ink:#131d35; --muted:#6c7890; --faint:#7e8e95;
-  --accent:#09a8e9; --accent-soft:#e3edfd; --line:#e4ebf5; --nav-pill:#f2f5f5;
+  --accent:#09a8e9; --accent-soft:#e3edfd; --line:#e4ebf5; --nav-pill:#f2f5f5; --service-label:#2e3192;
   --doc-bg:#e6efca; --doc-ink:#39481c; --doc-ribbon:#a3bb66; --doc-photo:#cfd6b8; --doc-badge:#dfe9b7;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0d1420; --bg-home:#0d1420; --surface:#17202f; --ink:#eef2fb; --muted:#93a0ba; --faint:#5e6b85;
-    --accent:#2bc0f5; --accent-soft:#1e2c47; --line:#263252; --nav-pill:#1c2636;
+    --accent:#2bc0f5; --accent-soft:#1e2c47; --line:#263252; --nav-pill:#1c2636; --service-label:#9ba3f2;
     --doc-bg:#2a3022; --doc-ink:#d8e2bd; --doc-ribbon:#5e7138; --doc-photo:#3a4030; --doc-badge:#3c4a26;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0d1420; --bg-home:#0d1420; --surface:#17202f; --ink:#eef2fb; --muted:#93a0ba; --faint:#5e6b85;
-  --accent:#2bc0f5; --accent-soft:#1e2c47; --line:#263252; --nav-pill:#1c2636;
+  --accent:#2bc0f5; --accent-soft:#1e2c47; --line:#263252; --nav-pill:#1c2636; --service-label:#9ba3f2;
   --doc-bg:#2a3022; --doc-ink:#d8e2bd; --doc-ribbon:#5e7138; --doc-photo:#3a4030; --doc-badge:#3c4a26;
   color-scheme:dark;
 }
@@ -127,9 +127,9 @@ body{background:var(--bg)}
 
 /* ---------- Services ---------- */
 .service-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
-.service-card{background:var(--surface); border-radius:20px; padding:20px 18px; display:flex; flex-direction:column; gap:28px; min-height:148px; box-shadow:0 6px 16px rgba(20,35,70,.06); cursor:pointer; border:none; text-align:left; font-family:inherit; color:inherit;}
-.service-card svg{width:38px; height:38px;}
-.service-card span{font-weight:700; font-size:1.02rem; line-height:1.25; color:var(--accent);}
+.service-card{background:var(--surface); border-radius:20px; padding:20px 18px; display:flex; flex-direction:column; gap:28px; min-height:148px; box-shadow:0 2px 8px rgba(20,35,70,.04); cursor:pointer; border:none; text-align:left; font-family:inherit; color:inherit;}
+.service-card svg{width:42px; height:42px;}
+.service-card span{font-weight:400; font-size:1.08rem; line-height:1.28; color:var(--service-label);}
 
 /* ---------- Profile ---------- */
 .profile-card{background:var(--surface); border-radius:22px; padding:28px 20px 20px; text-align:center; box-shadow:0 6px 16px rgba(20,35,70,.06); margin-bottom:18px;}
@@ -335,15 +335,26 @@ body{background:var(--bg)}
       <div class="page-title">Сервіси</div>
       <div class="service-grid">
         <button class="service-card" data-toast="Поселення вступників відкриється тут">
-          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g1)" stroke-width="1.6"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c6b0"/><stop offset="1" stop-color="#2f6fe8"/></linearGradient></defs><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><circle cx="12" cy="15" r="2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc24a"/><stop offset="1" stop-color="#2bb4c9"/></linearGradient></defs>
+            <circle cx="7" cy="6.3" r="3.1"/><path d="M7 4.7v1.6l1 .8"/>
+            <path d="M18.3 5.2h.01M20.6 5.2h.01M18.3 7.6h.01"/>
+            <path d="M10.5 21v-6.3c0-1.9 1.6-3.5 3.5-3.5s3.5 1.6 3.5 3.5V21"/><path d="M9 21h10"/>
+          </svg>
           <span>Поселення вступників</span>
         </button>
         <button class="service-card" data-toast="Поселення студентів відкриється тут">
-          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g2)" stroke-width="1.6"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c6b0"/><stop offset="1" stop-color="#2f6fe8"/></linearGradient></defs><path d="M13 3h6v18h-6"/><path d="M13 3 5 5v16l8 2"/><path d="M17 12h-3"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc24a"/><stop offset="1" stop-color="#2bb4c9"/></linearGradient></defs>
+            <path d="M2.5 8.3h5.3"/><path d="M5.6 5.6l2.7 2.7-2.7 2.7"/>
+            <path d="M18.3 5.2h.01M20.6 5.2h.01M18.3 7.6h.01"/>
+            <path d="M10.5 21v-6.3c0-1.9 1.6-3.5 3.5-3.5s3.5 1.6 3.5 3.5V21"/><path d="M9 21h10"/>
+          </svg>
           <span>Поселення студентів</span>
         </button>
         <button class="service-card" data-toast="Сервіси колегії та профкому відкриються тут">
-          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g3)" stroke-width="1.6"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c6b0"/><stop offset="1" stop-color="#2f6fe8"/></linearGradient></defs><circle cx="9" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M13 15c2.6.4 5 2.4 5 5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc24a"/><stop offset="1" stop-color="#2bb4c9"/></linearGradient></defs>
+            <path d="M12 5c-2.2 0-4 1.6-4 4.4 0 3.4 4 6.6 4 6.6s4-3.2 4-6.6C16 6.6 14.2 5 12 5Z"/>
+            <path d="M5 9.4C5 7 6.6 5.6 8.6 5.6M19 9.4c0-2.4-1.6-3.8-3.6-3.8"/>
+          </svg>
           <span>Сервіси Колегії та профкому</span>
         </button>
       </div>
@@ -353,12 +364,12 @@ body{background:var(--bg)}
     <section id="view-profile" class="view" hidden>
       <div class="page-title">Профіль</div>
       <div class="profile-card">
-        <div class="avatar">ІП</div>
-        <div class="name">Ім'я Прізвище</div>
-        <div class="mail">ivan.prykhodko.kn101.26@lpnu.ua</div>
+        <div class="avatar">РР</div>
+        <div class="name">Роман Рибіцький</div>
+        <div class="mail">roman.rybitskyi.mknssh.2026@lpnu.ua</div>
         <div class="stat-row">
-          <div><div class="k">Інститут</div><div class="v">ІКТА</div></div>
-          <div><div class="k">Група</div><div class="v">КН-101</div></div>
+          <div><div class="k">Інститут</div><div class="v">ІКНІ</div></div>
+          <div><div class="k">Група</div><div class="v">КНСШ-11</div></div>
           <div><div class="k">Форма</div><div class="v">Денна</div></div>
         </div>
       </div>
