@@ -30,21 +30,21 @@ body{background:#eef1f1;}
 :root{
   --bg:#eef1f1; --bg-home:#e9f1fb; --surface:#ffffff; --ink:#131d35; --muted:#6c7890; --faint:#9aa6ba;
   --accent:#2f6fe8; --accent-soft:#e3edfd; --line:#e4ebf5;
-  --doc-bg:#ecf1e3; --doc-ink:#39481c; --doc-ribbon:#a3bb66; --doc-photo:#cfd6b8; --doc-badge:#b7c493;
+  --doc-bg:#e6efca; --doc-ink:#39481c; --doc-ribbon:#a3bb66; --doc-photo:#cfd6b8; --doc-badge:#dfe9b7;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0d1420; --bg-home:#0d1420; --surface:#17202f; --ink:#eef2fb; --muted:#93a0ba; --faint:#5e6b85;
     --accent:#6a9bf7; --accent-soft:#1e2c47; --line:#263252;
-    --doc-bg:#2a3022; --doc-ink:#d8e2bd; --doc-ribbon:#5e7138; --doc-photo:#3a4030; --doc-badge:#48562c;
+    --doc-bg:#2a3022; --doc-ink:#d8e2bd; --doc-ribbon:#5e7138; --doc-photo:#3a4030; --doc-badge:#3c4a26;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0d1420; --bg-home:#0d1420; --surface:#17202f; --ink:#eef2fb; --muted:#93a0ba; --faint:#5e6b85;
   --accent:#6a9bf7; --accent-soft:#1e2c47; --line:#263252;
-  --doc-bg:#2a3022; --doc-ink:#d8e2bd; --doc-ribbon:#5e7138; --doc-photo:#3a4030; --doc-badge:#48562c;
+  --doc-bg:#2a3022; --doc-ink:#d8e2bd; --doc-ribbon:#5e7138; --doc-photo:#3a4030; --doc-badge:#3c4a26;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -101,20 +101,20 @@ h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
 .empty-state p{color:var(--muted); margin:0; font-size:.95rem;}
 
 /* ---------- Documents ---------- */
-.pass-card{position:relative; overflow:hidden; border-radius:24px; background:var(--doc-bg); color:var(--doc-ink); padding:22px 20px 0;}
+.pass-card{position:relative; overflow:hidden; border-radius:24px; background:var(--doc-bg); color:var(--doc-ink); padding:22px 20px 0; box-shadow:0 14px 28px -6px rgba(45,55,25,.28), 0 4px 10px rgba(45,55,25,.14);}
 .pass-watermark{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
   background-color:var(--doc-ink); opacity:.16;
   -webkit-mask-image:url(assets/nulp-seal.png); mask-image:url(assets/nulp-seal.png);
   -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
-  -webkit-mask-position:68% 55%; mask-position:68% 55%;
-  -webkit-mask-size:68%; mask-size:68%;}
+  -webkit-mask-position:60% 8%; mask-position:60% 8%;
+  -webkit-mask-size:66%; mask-size:66%;}
 .pass-top{display:flex; justify-content:space-between; gap:12px; position:relative;}
 .pass-title{font-family:"Manrope"; font-weight:800; font-size:1.35rem; line-height:1.22; max-width:62%;}
 .pass-badge{width:64px;height:64px;border-radius:50%; background:var(--doc-badge); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.7rem; flex:none;}
 .pass-grid{display:flex; gap:16px; margin-top:16px; position:relative;}
 .pass-fields{flex:1; display:flex; flex-direction:column; gap:12px;}
-.pass-fields .f-label{font-size:.78rem; opacity:.75; margin-bottom:2px;}
-.pass-fields .f-value{font-weight:700; line-height:1.25;}
+.pass-fields .f-label{font-size:.98rem; font-weight:400; opacity:.78; margin-bottom:2px;}
+.pass-fields .f-value{font-weight:700; font-size:1.02rem; line-height:1.25;}
 .pass-photo{width:108px; height:140px; border-radius:14px; background:var(--doc-photo); flex:none; overflow:hidden;}
 .pass-photo img{width:100%; height:100%; object-fit:cover; display:block;}
 .pass-divider{height:1px; background:currentColor; opacity:.25; margin:18px 0 12px; position:relative;}
@@ -245,13 +245,13 @@ h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
         <div class="pass-watermark"></div>
         <div class="pass-top">
           <div class="pass-title">Перепустка в гуртожиток</div>
-          <div class="pass-badge">4</div>
+          <div class="pass-badge">8</div>
         </div>
         <div class="pass-grid">
           <div class="pass-fields">
             <div>
               <div class="f-label">Гуртожиток:</div>
-              <div class="f-value">4, вул. Студентська 15</div>
+              <div class="f-value">8, вул. Студентська 15</div>
             </div>
             <div>
               <div class="f-label">Кімната:</div>
