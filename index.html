@@ -84,7 +84,7 @@ body{background:var(--bg)}
 .day-col .num{width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--ink);}
 .day-col.sel .num{background:var(--accent); color:#fff;}
 .empty-state{display:flex; flex-direction:column; align-items:center; text-align:center; padding:28px 12px 10px;}
-.empty-state svg{width:200px; height:200px; margin-bottom:18px;}
+.empty-state .empty-illustration{width:260px; max-width:72%; height:auto; margin-bottom:10px;}
 .empty-state h3{font-weight:800; font-size:1.3rem; margin:0 0 8px;}
 .empty-state p{color:var(--muted); margin:0; font-size:.95rem;}
 
@@ -271,7 +271,7 @@ body{background:var(--bg)}
         <div class="pass-divider"></div>
         <div class="pass-org">Національний університет<br>«Львівська політехніка»</div>
         <div class="pass-ribbon">
-          <div class="track">31.08.2027 • Перепустка дійсна до 31.08.2027 • 31.08.2027 • Перепустка дійсна до 31.08.2027 •&nbsp;</div>
+          <div class="track">Перепустка дійсна до 31.08.2027 • Перепустка дійсна до 31.08.2027 •&nbsp;</div>
         </div>
         <div class="pass-name">Роман<br>Русланович<br>Рибіцький</div>
       </div>
@@ -312,35 +312,7 @@ body{background:var(--bg)}
         <!-- filled by JS -->
       </div>
       <div class="empty-state">
-        <svg viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="98" r="88" fill="var(--accent-soft)"/>
-          <!-- potted plant -->
-          <g transform="translate(26,118)" fill="#aebfd6">
-            <path d="M3 44 0 16h30l-3 28Z"/>
-            <path d="M15 16C13 4 16-6 19-14" stroke="#aebfd6" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M19-14C10-14 6-24 8-32 17-32 21-22 19-14Z"/>
-            <path d="M15 2C6 2 1-6 3-15 12-16 17-7 15 2Z"/>
-          </g>
-          <!-- calendar card -->
-          <g transform="translate(52,38)">
-            <rect x="0" y="22" width="92" height="92" rx="9" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
-            <path d="M0 32v-10a9 9 0 0 1 9-9h74a9 9 0 0 1 9 9v10Z" fill="var(--accent)"/>
-            <path d="M22 13V3M70 13V3" stroke="#5b6b7a" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="22" cy="2" r="2.6" fill="#5b6b7a"/><circle cx="70" cy="2" r="2.6" fill="#5b6b7a"/>
-            <g fill="var(--line)">
-              <rect x="9" y="42" width="12" height="10" rx="2.5"/><rect x="25" y="42" width="12" height="10" rx="2.5"/><rect x="41" y="42" width="12" height="10" rx="2.5"/><rect x="57" y="42" width="12" height="10" rx="2.5"/><rect x="73" y="42" width="12" height="10" rx="2.5"/>
-              <rect x="9" y="58" width="12" height="10" rx="2.5"/><rect x="41" y="58" width="12" height="10" rx="2.5"/><rect x="57" y="58" width="12" height="10" rx="2.5"/><rect x="73" y="58" width="12" height="10" rx="2.5"/>
-              <rect x="9" y="90" width="12" height="10" rx="2.5"/><rect x="25" y="90" width="12" height="10" rx="2.5"/><rect x="41" y="90" width="12" height="10" rx="2.5"/><rect x="57" y="90" width="12" height="10" rx="2.5"/><rect x="73" y="90" width="12" height="10" rx="2.5"/>
-            </g>
-            <rect x="25" y="58" width="12" height="10" rx="2.5" fill="var(--accent)"/>
-          </g>
-          <!-- books -->
-          <g transform="translate(126,146)">
-            <rect x="0" y="13" width="48" height="10" rx="2" fill="#aebfd6"/>
-            <rect x="4" y="2" width="42" height="10" rx="2" fill="#c3d0e3"/>
-            <path d="M10-8h8v12l-4-3-4 3Z" fill="var(--accent)"/>
-          </g>
-        </svg>
+        <img src="assets/schedule-empty.png" alt="Ілюстрація: порожній розклад" class="empty-illustration">
         <h3>Заняття відсутні</h3>
         <p>У цей день занять не заплановано</p>
       </div>
