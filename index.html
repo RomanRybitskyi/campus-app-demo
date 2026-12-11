@@ -24,7 +24,7 @@ body{background:#eef1f1;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* layout concept: single mobile app shell; five full-height views swapped by a floating bottom tab bar, each view keeping the source app's own header style */
 :root{
@@ -57,12 +57,11 @@ body{background:var(--bg)}
   position:relative;
 }
 .app:has(#view-home:not([hidden])){ background:var(--bg-home); }
-h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
 .views{flex:1; padding:18px 18px calc(110px + env(safe-area-inset-bottom,0px));}
 .view[hidden]{display:none!important}
 
 /* ---------- Home ---------- */
-.home-title{font-family:"Manrope"; font-weight:800; font-size:1.55rem; line-height:1.25; color:var(--ink); text-wrap:balance; margin:4px 0 22px;}
+.home-title{font-weight:800; font-size:1.55rem; line-height:1.25; color:var(--ink); text-wrap:balance; margin:4px 0 22px;}
 .section-row{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px;}
 .section-row h2{font-size:1.5rem; font-weight:800; margin:0;}
 .link-more{color:var(--accent); font-weight:600; font-size:.95rem; background:none; border:none; display:inline-flex; align-items:center; gap:2px; cursor:pointer; font-family:inherit; padding:4px 0;}
@@ -79,7 +78,7 @@ h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
 .dots span.on{background:var(--accent); opacity:1;}
 
 /* ---------- Shared simple header ---------- */
-.page-title{font-family:"Manrope"; font-weight:800; font-size:1.7rem; margin:4px 0 20px;}
+.page-title{font-weight:800; font-size:1.7rem; margin:4px 0 20px; color:var(--ink);}
 .page-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;}
 .icon-btn{border:none; background:none; color:var(--accent); padding:6px; cursor:pointer; display:flex;}
 .icon-btn svg{width:22px;height:22px;}
@@ -97,11 +96,11 @@ h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
 .day-col.sel .num{background:var(--accent); color:#fff;}
 .empty-state{display:flex; flex-direction:column; align-items:center; text-align:center; padding:28px 12px 10px;}
 .empty-state svg{width:200px; height:200px; margin-bottom:18px;}
-.empty-state h3{font-family:"Manrope"; font-weight:800; font-size:1.3rem; margin:0 0 8px;}
+.empty-state h3{font-weight:800; font-size:1.3rem; margin:0 0 8px;}
 .empty-state p{color:var(--muted); margin:0; font-size:.95rem;}
 
 /* ---------- Documents ---------- */
-.pass-card{position:relative; overflow:hidden; border-radius:24px; background:var(--doc-bg); color:var(--doc-ink); padding:22px 20px 0; box-shadow:0 14px 28px -6px rgba(45,55,25,.28), 0 4px 10px rgba(45,55,25,.14);}
+.pass-card{position:relative; overflow:hidden; border-radius:18px; background:var(--doc-bg); color:var(--doc-ink); padding:22px 20px 0; box-shadow:0 14px 28px -6px rgba(45,55,25,.28), 0 4px 10px rgba(45,55,25,.14);}
 .pass-watermark{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
   background-color:var(--doc-ink); opacity:.16;
   -webkit-mask-image:url(assets/nulp-seal.png); mask-image:url(assets/nulp-seal.png);
@@ -109,13 +108,13 @@ h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
   -webkit-mask-position:60% 8%; mask-position:60% 8%;
   -webkit-mask-size:66%; mask-size:66%;}
 .pass-top{display:flex; justify-content:space-between; gap:12px; position:relative;}
-.pass-title{font-family:"Manrope"; font-weight:800; font-size:1.35rem; line-height:1.22; max-width:62%;}
+.pass-title{font-weight:800; font-size:1.35rem; line-height:1.22; max-width:54%;}
 .pass-badge{width:64px;height:64px;border-radius:50%; background:var(--doc-badge); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.7rem; flex:none;}
 .pass-grid{display:flex; gap:16px; margin-top:16px; position:relative;}
 .pass-fields{flex:1; display:flex; flex-direction:column; gap:12px;}
 .pass-fields .f-label{font-size:.98rem; font-weight:700; margin-bottom:2px;}
 .pass-fields .f-value{font-weight:400; font-size:1.02rem; line-height:1.25;}
-.pass-grain{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.45; mix-blend-mode:multiply;
+.pass-grain{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:.25; mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");}
 .pass-photo{width:108px; height:140px; border-radius:14px; background:var(--doc-photo); flex:none; overflow:hidden;}
 .pass-photo img{width:100%; height:100%; object-fit:cover; display:block;}
@@ -124,7 +123,7 @@ h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
 .pass-ribbon{background:var(--doc-ribbon); color:#fdfff5; overflow:hidden; white-space:nowrap; margin:0 -20px; position:relative;}
 .pass-ribbon .track{display:inline-block; padding:9px 0; font-weight:700; font-size:.78rem; letter-spacing:.03em; animation:marquee 14s linear infinite;}
 @keyframes marquee{from{transform:translateX(0)} to{transform:translateX(-50%)}}
-.pass-name{font-family:"Manrope"; font-weight:500; font-size:1.5rem; line-height:1.32; padding:20px 0 24px; position:relative;}
+.pass-name{font-weight:500; font-size:1.5rem; line-height:1.32; padding:20px 0 24px; position:relative;}
 
 /* ---------- Services ---------- */
 .service-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
@@ -134,7 +133,7 @@ h1,h2,.display{font-family:"Manrope",system-ui,sans-serif}
 
 /* ---------- Profile ---------- */
 .profile-card{background:var(--surface); border-radius:22px; padding:28px 20px 20px; text-align:center; box-shadow:0 6px 16px rgba(20,35,70,.06); margin-bottom:18px;}
-.avatar{width:92px; height:92px; border-radius:50%; background:var(--line); color:var(--ink); display:flex; align-items:center; justify-content:center; font-family:"Manrope"; font-weight:800; font-size:1.6rem; margin:0 auto 16px;}
+.avatar{width:92px; height:92px; border-radius:50%; background:var(--line); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.6rem; margin:0 auto 16px;}
 .profile-card .name{font-weight:700; font-size:1.3rem; color:var(--accent);}
 .profile-card .mail{color:var(--muted); font-size:.92rem; margin-top:4px;}
 .stat-row{display:flex; margin-top:20px; padding-top:18px; border-top:1px solid var(--line);}
