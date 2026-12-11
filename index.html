@@ -4,23 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кампус Політехніки</title>
-<meta name="description" content="Мобільна копія університетського застосунку: головна, документи, розклад, сервіси, профіль.">
 <meta name="theme-color" content="#09a8e9">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Кампус">
-<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{ padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
-*{-webkit-tap-highlight-color:transparent;}
 html,body{height:100%; margin:0;}
 img{max-width:100%;}
 [hidden]{display:none!important;}
 body{background:#eef1f1;}
-@media (prefers-color-scheme: dark){ body{background:#0d1420;} }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -384,10 +375,12 @@ body{background:var(--bg)}
       Розклад
     </button>
     <button class="tab" data-view="services">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="none"/>
-        <rect x="5.2" y="5.2" width="3.6" height="3.6" rx=".5"/><rect x="10.2" y="5.2" width="3.6" height="3.6" rx=".5"/><rect x="15.2" y="5.2" width="3.6" height="3.6" rx=".5"/>
-        <rect x="5.2" y="10.2" width="3.6" height="3.6" rx=".5"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx=".5"/><rect x="15.2" y="10.2" width="3.6" height="3.6" rx=".5"/>
-        <rect x="5.2" y="15.2" width="3.6" height="3.6" rx=".5"/><rect x="10.2" y="15.2" width="3.6" height="3.6" rx=".5"/><rect x="15.2" y="15.2" width="3.6" height="3.6" rx=".5"/>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2.5"/>
+        <g fill="currentColor" stroke="none">
+        <rect x="5.4" y="5.4" width="3.1" height="3.1" rx=".5"/><rect x="10.45" y="5.4" width="3.1" height="3.1" rx=".5"/><rect x="15.5" y="5.4" width="3.1" height="3.1" rx=".5"/>
+        <rect x="5.4" y="10.45" width="3.1" height="3.1" rx=".5"/><rect x="10.45" y="10.45" width="3.1" height="3.1" rx=".5"/><rect x="15.5" y="10.45" width="3.1" height="3.1" rx=".5"/>
+        <rect x="5.4" y="15.5" width="3.1" height="3.1" rx=".5"/><rect x="10.45" y="15.5" width="3.1" height="3.1" rx=".5"/><rect x="15.5" y="15.5" width="3.1" height="3.1" rx=".5"/>
+        </g>
       </svg></span>
       Сервіси
     </button>
